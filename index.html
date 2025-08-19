@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Plant Pal 🌱</title>
+  <style>
+    body {
+      background-color: #e0ffe0;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #2e7d32;
+    }
+
+    .plant-container {
+      margin-top: 30px;
+      text-align: center;
+      background-color: #f0fff0;
+      padding: 30px;
+      border: 2px solid #81c784;
+      border-radius: 10px;
+      width: 300px;
+    }
+
+    .plant {
+      font-size: 80px;
+      transition: transform 0.3s;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #388e3c;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #66bb6a;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #4caf50;
+    }
+
+    .level {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌱 Plant Pal</h1>
+  <div class="plant-container">
+    <div class="plant" id="plant">🌱</div>
+    <div class="status" id="status">Your plant is sprouting!</div>
+    <div class="level" id="level">Water Level: 5</div>
+    <button onclick="waterPlant()">💧 Water Plant</button>
+  </div>
+
+  <script>
+    let waterLevel = 5;
+    const plant = document.getElementById("plant");
+    const status = document.getElementById("status");
+    const level = document.getElementById("level");
+
+    function updatePlant() {
+      if (waterLevel >= 8) {
+        plant.textContent = "🌳";
+        status.textContent = "Your plant is THRIVING!";
+      } else if (waterLevel >= 5) {
+        plant.textContent = "🌿";
+        status.textContent = "Your plant is healthy.";
+      } else if (waterLevel >= 3) {
+        plant.textContent = "🥀";
+        status.textContent = "Your plant is thirsty...";
+      } else {
+        plant.textContent = "💀";
+        status.textContent = "Your plant has died.";
+      }
+
+      level.textContent = `Water Level: ${waterLevel}`;
+    }
+
+    function waterPlant() {
+      if (waterLevel < 10) {
+        waterLevel++;
+      }
+      updatePlant();
+    }
+
+    // Plant dries over time
+    setInterval(() => {
+      if (waterLevel > 0) {
+        waterLevel--;
+        updatePlant();
+      }
+    }, 5000); // Every 5 seconds
+  </script>
+
+</body>
+</html>
